@@ -1,0 +1,38 @@
+Таблиці db.sqlite3:
+  auth_group
+  auth_group_permissions
+  auth_permission
+  auth_user
+  auth_user_groups
+  auth_user_user_permissions
+  catalog_category
+  catalog_manufacturer
+  catalog_product
+  catalog_product_additional_categories
+  django_admin_log
+  django_content_type
+  django_migrations
+  django_session
+  sqlite_sequence
+
+CREATE TABLE "catalog_category" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "name" varchar(100) NOT NULL UNIQUE, "slug" varchar(120) NOT NULL UNIQUE, "description" text NOT NULL, "created_at" datetime NOT NULL);
+
+CREATE TABLE "catalog_manufacturer" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "name" varchar(150) NOT NULL UNIQUE, "country" varchar(100) NOT NULL, "website" varchar(200) NULL, "email" varchar(254) NULL, "logo" varchar(100) NULL, "established_year" integer unsigned NULL CHECK ("established_year" >= 0));
+
+CREATE TABLE "catalog_product" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "name" varchar(200) NOT NULL, "slug" varchar(250) NOT NULL UNIQUE, "description" text NOT NULL, "short_description" varchar(300) NOT NULL, "price" decimal NOT NULL, "discount_price" decimal NULL, "stock_quantity" integer unsigned NOT NULL CHECK ("stock_quantity" >= 0), "sku" varchar(50) NOT NULL UNIQUE, "weight" real NULL, "is_available" bool NOT NULL, "status" varchar(20) NOT NULL, "tags" text NOT NULL CHECK ((JSON_VALID("tags") OR "tags" IS NULL)), "created_at" datetime NOT NULL, "updated_at" datetime NOT NULL, "published_at" date NULL, "category_id" bigint NOT NULL REFERENCES "catalog_category" ("id") DEFERRABLE INITIALLY DEFERRED, "manufacturer_id" bigint NULL REFERENCES "catalog_manufacturer" ("id") DEFERRABLE INITIALLY DEFERRED);
+
+CREATE TABLE "catalog_product_additional_categories" ("id" integer NOT NULL PRIMARY KEY AUTOINCREMENT, "product_id" bigint NOT NULL REFERENCES "catalog_product" ("id") DEFERRABLE INITIALLY DEFERRED, "category_id" bigint NOT NULL REFERENCES "catalog_category" ("id") DEFERRABLE INITIALLY DEFERRED);
+
+CREATE INDEX "catalog_product_category_id_35bf920b" ON "catalog_product" ("category_id");
+
+CREATE INDEX "catalog_product_manufacturer_id_a67ee459" ON "catalog_product" ("manufacturer_id");
+
+CREATE INDEX "catalog_pro_price_2d2a4c_idx" ON "catalog_product" ("price");
+
+CREATE INDEX "catalog_pro_status_521020_idx" ON "catalog_product" ("status");
+
+CREATE UNIQUE INDEX "catalog_product_additional_categories_product_id_category_id_e319fb02_uniq" ON "catalog_product_additional_categories" ("product_id", "category_id");
+
+CREATE INDEX "catalog_product_additional_categories_product_id_9fad0fd7" ON "catalog_product_additional_categories" ("product_id");
+
+CREATE INDEX "catalog_product_additional_categories_category_id_d250814d" ON "catalog_product_additional_categories" ("category_id");
