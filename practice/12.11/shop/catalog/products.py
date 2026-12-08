@@ -7,6 +7,10 @@ class Product:
         self.category = category
         self.discount = discount
 
+    @property
+    def final_price(self):
+        return round(self.price * (100 - self.discount) / 100)
+
 
 PRODUCTS = [
     Product('Ноутбук AeroBook 14', 32999, 'Гаджети', 10),

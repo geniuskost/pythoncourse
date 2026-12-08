@@ -4,4 +4,6 @@ from .products import PRODUCTS
 
 
 def catalog(request):
-    return render(request, 'catalog/catalog.html', {'products': PRODUCTS})
+    # ?empty=1 — перевірити вигляд з порожнім списком
+    products = [] if request.GET.get('empty') else PRODUCTS
+    return render(request, 'catalog/catalog.html', {'products': products})
