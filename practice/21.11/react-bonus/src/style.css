@@ -1,0 +1,6 @@
+body { margin: 0; background: #0f172a; color: #e2e8f0; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 20px; border-radius: 12px; background: #1e293b; }
+span { color: #94a3b8; grid-column: 1; }
+em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-weight: 700; color: #34d399; }

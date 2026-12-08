@@ -1,3 +1,4 @@
+from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Author, Book
@@ -70,3 +71,15 @@ def index(request):
         'authors': authors,
         'books': books
     })
+
+def books_json(request):
+    """JSON для React-клієнта."""
+    books = Book.objects.select_related('author')
+    response = JsonResponse(
+        [{'id': b.id, 'title': b.title, 'author': b.author.name, 'price': float(b.price)} for b in books],
+        safe=False,
+        json_dumps_params={'ensure_ascii': False},
+    )
+    # дозволяємо запит лише з dev-сервера React
+    response['Access-Control-Allow-Origin'] = 'http://localhost:5173'
+    return response
