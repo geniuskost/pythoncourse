@@ -1,4 +1,4 @@
-{% load static %}
+{% load static shop_filters %}
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -27,6 +27,19 @@
                 </article>
             {% endfor %}
         </div>
+
+        <h2 class="demo">Кастомні фільтри</h2>
+        <table>
+            <tr><th>Товар</th><th>reverse_if_a</th><th>thursday_discount</th><th>divide_by_53</th></tr>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.name|reverse_if_a }}</td>
+                    <td>{{ product.final_price|thursday_discount }} грн</td>
+                    <td>{{ product.price|divide_by_53|floatformat:2 }}</td>
+                </tr>
+            {% endfor %}
+        </table>
     {% else %}
         <p class="empty">Товарів поки немає</p>
     {% endif %}
