@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зворотний зв'язок</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <form method="post" class="card" novalidate>
+        {% csrf_token %}
+        <h1>Напишіть нам</h1>
+        {% if sent %}
+            <p class="ok">Дякуємо, {{ sent.name }}! Повідомлення отримано.{% if sent.subscribe %} Вас підписано на новини.{% endif %}</p>
+        {% endif %}
+        {% for field in form %}
+            <div class="field {% if field.field.widget.input_type == 'checkbox' %}check{% endif %}">
+                {% if field.field.widget.input_type == 'checkbox' %}
+                    {{ field }} {{ field.label_tag }}
+                {% else %}
+                    {{ field.label_tag }} {{ field }}
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button type="submit">Надіслати</button>
+    </form>
+</body>
+</html>
