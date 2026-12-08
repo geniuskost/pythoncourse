@@ -1,0 +1,14 @@
+{% load static %}
+<article class="card {% if product.price > 5000 %}premium{% endif %}">
+    <img class="photo" src="{% static product.image %}" alt="{{ product.name }}">
+    {% if product.discount > 0 %}
+        <span class="badge">−{{ product.discount }}%</span>
+    {% endif %}
+    <p class="label">{{ product.category }}</p>
+    <h2>{{ product.name }}</h2>
+    <p class="old {% if product.discount > 0 %}crossed{% endif %}">{{ product.price }} грн</p>
+    <p class="final">{{ product.final_price }} грн</p>
+    {% if product.price > 5000 %}
+        <span class="premium-tag">★ Преміум</span>
+    {% endif %}
+</article>
