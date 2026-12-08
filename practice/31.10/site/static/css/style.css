@@ -1,0 +1,9 @@
+:root { --ink: #1c2541; --accent: #ff6b35; --paper: #fdf8f1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background: var(--paper); color: var(--ink); font: 18px/1.6 Georgia, serif; }
+nav { display: flex; gap: 12px; justify-content: center; padding: 20px; background: var(--ink); }
+nav a { padding: 8px 22px; border: 2px solid var(--accent); border-radius: 999px; color: #fff; text-decoration: none; transition: background .2s; }
+nav a:hover, nav a:focus-visible { background: var(--accent); }
+main { max-width: 640px; margin: 60px auto; padding: 48px; background: #fff; border-radius: 18px; box-shadow: 12px 12px 0 var(--accent); text-align: center; }
+h1 { font-size: 40px; margin-bottom: 12px; }
+.clock { font: 700 52px/1.4 Menlo, Consolas, monospace; color: var(--accent); font-variant-numeric: tabular-nums; }
