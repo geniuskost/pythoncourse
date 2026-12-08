@@ -1,0 +1,21 @@
+{% extends "company/base.html" %}
+
+{% block title %}Послуги{% endblock %}
+
+{% block content %}
+<h1>Послуги</h1>
+<p class="lead">Усього послуг: {{ services|length }}</p>
+<div class="cards">
+    {% for service in services %}
+    <article class="card">
+        <div class="card-body">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <p><strong>{{ service.price|floatformat:0 }} грн</strong> · днів: {{ service.duration_days }}</p>
+        </div>
+    </article>
+    {% empty %}
+    <p>Послуг поки немає. Виконайте <code>python manage.py fill_db</code>.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,9 +1,20 @@
 from datetime import date
 
+from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.views.generic import TemplateView
 
 from .entities import NewsItem, Person
+from .forms import ClientForm, DepartmentForm, EmployeeForm, NewsForm, ServiceForm
+from .models import Service
+
+DATA_FORMS = {
+    'department': DepartmentForm,
+    'employee': EmployeeForm,
+    'service': ServiceForm,
+    'news': NewsForm,
+    'client': ClientForm,
+}
 
 NEWS = [
     NewsItem(date(2026, 10, 28), 'Новий офіс в Одесі',
@@ -96,6 +107,40 @@ class HistoryView(TemplateView):
         context = super().get_context_data(**kwargs)
         context['timeline'] = TIMELINE
         return context
+
+
+class ServicesView(TemplateView):
+    template_name = 'company/services.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['services'] = Service.objects.order_by('id')
+        return context
+
+
+def data_page(request):
+    """Сторінка заповнення таблиць БД через форми."""
+    kind = request.POST.get('kind')
+    forms = {
+        name: form_class(request.POST if name == kind else None, prefix=name)
+        for name, form_class in DATA_FORMS.items()
+    }
+    if request.method == 'POST' and kind in forms and forms[kind].is_valid():
+        record = forms[kind].save()
+        messages.success(request, f'Запис «{record}» додано!')
+        return redirect('data')
+
+    tables = []
+    for name, form in forms.items():
+        model = form.Meta.model
+        tables.append({
+            'kind': name,
+            'title': model._meta.verbose_name_plural,
+            'form': form,
+            'count': model.objects.count(),
+            'latest': model.objects.order_by('-id')[:3],
+        })
+    return render(request, 'company/data.html', {'tables': tables})
 
 
 def section_redirect(request, section):
