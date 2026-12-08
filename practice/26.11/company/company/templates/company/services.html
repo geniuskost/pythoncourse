@@ -1,0 +1,47 @@
+{% extends "company/base.html" %}
+
+{% block title %}Послуги{% endblock %}
+
+{% block content %}
+<h1>Послуги</h1>
+<p class="lead">
+    Усього послуг: {{ paginator.count }}.
+    Сторінка {{ page_obj.number }} з {{ paginator.num_pages }}, на ній: {{ services|length }}.
+</p>
+<div class="cards">
+    {% for service in services %}
+    <article class="card">
+        {% if service.image %}<img src="{{ service.image.url }}" alt="">{% endif %}
+        <div class="card-body">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <p><strong>{{ service.price|floatformat:0 }} грн</strong> · днів: {{ service.duration_days }}</p>
+        </div>
+    </article>
+    {% empty %}
+    <p>Послуг поки немає. Виконайте <code>python manage.py fill_db</code>.</p>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+    <a href="?page=1">« Перша</a>
+    <a href="?page={{ page_obj.previous_page_number }}">‹ Назад</a>
+    {% endif %}
+
+    {% for number in paginator.page_range %}
+    {% if number == page_obj.number %}
+    <span class="current">{{ number }}</span>
+    {% else %}
+    <a href="?page={{ number }}">{{ number }}</a>
+    {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Далі ›</a>
+    <a href="?page={{ paginator.num_pages }}">Остання »</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

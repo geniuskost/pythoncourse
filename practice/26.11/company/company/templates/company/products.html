@@ -1,0 +1,29 @@
+{% extends "company/base.html" %}
+
+{% block title %}Товари{% endblock %}
+
+{% block content %}
+<h1>Товари</h1>
+
+<form class="form-box narrow" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h3>Додати товар</h3>
+    {{ form.as_p }}
+    <button class="btn" type="submit">Додати</button>
+</form>
+
+<div class="cards products">
+    {% for product in products %}
+        <article class="card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <div class="card-body">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <p><strong>{{ product.price }} грн</strong></p>
+            </div>
+        </article>
+    {% empty %}
+        <p>Товарів поки немає.</p>
+    {% endfor %}
+</div>
+{% endblock %}

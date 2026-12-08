@@ -1,0 +1,23 @@
+{% extends "company/base.html" %}
+
+{% block title %}Скарга{% endblock %}
+
+{% block content %}
+<h1>Скарга на товар або послугу</h1>
+
+{% if complaint %}
+    <p class="message">Скаргу прийнято. Перевірте дані:</p>
+    <dl class="details complaint">
+        {% for label, value in complaint %}
+            <dt>{{ label }}</dt>
+            <dd>{% if value.year %}{{ value|date:"d.m.Y" }}{% else %}{{ value|linebreaksbr }}{% endif %}</dd>
+        {% endfor %}
+    </dl>
+{% endif %}
+
+<form class="form-box narrow" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Надіслати скаргу</button>
+</form>
+{% endblock %}

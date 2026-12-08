@@ -1,0 +1,28 @@
+{% extends "company/base.html" %}
+
+{% block title %}Дані{% endblock %}
+
+{% block content %}
+<h1>Заповнення таблиць</h1>
+
+<div class="stats">
+    {% for table in tables %}
+    <div class="stat"><strong>{{ table.count }}</strong><span>{{ table.title }}</span></div>
+    {% endfor %}
+</div>
+
+<div class="forms">
+    {% for table in tables %}
+    <form class="form-box" method="post">
+        {% csrf_token %}
+        <h3>{{ table.title }}</h3>
+        <input type="hidden" name="kind" value="{{ table.kind }}">
+        {{ table.form.as_p }}
+        <button class="btn" type="submit">Додати</button>
+        <p class="hint">Останні записи:
+            {% for record in table.latest %}{{ record }}{% if not forloop.last %}, {% endif %}{% empty %}немає{% endfor %}
+        </p>
+    </form>
+    {% endfor %}
+</div>
+{% endblock %}
