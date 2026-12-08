@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <p>
+        <a href="{% url 'history_dates' %}">Перелік дат</a> |
+        <a href="{% url 'history_facts' %}">Значимі факти</a>
+    </p>
+    {% block history %}{% endblock %}
+{% endblock %}

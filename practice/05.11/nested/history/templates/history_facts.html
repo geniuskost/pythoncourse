@@ -1,0 +1,9 @@
+{% extends "history_base.html" %}
+
+{% block history %}
+    <ol>
+        {% for fact in facts %}
+            <li>{{ fact }}</li>
+        {% endfor %}
+    </ol>
+{% endblock %}

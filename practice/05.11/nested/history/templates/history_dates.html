@@ -1,0 +1,9 @@
+{% extends "history_base.html" %}
+
+{% block history %}
+    <ul>
+        {% for year, event in dates %}
+            <li><b>{{ year }}</b> — {{ event }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
