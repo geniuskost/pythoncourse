@@ -5,6 +5,11 @@ class Author(models.Model):
     birth_year = models.IntegerField(default=1960)
     rating = models.FloatField()
 
+    class Meta:
+        verbose_name = 'Автор'
+        verbose_name_plural = 'Автори'
+        ordering = ['name']
+
     def __str__(self):
         return self.name
 
@@ -16,6 +21,11 @@ class Book(models.Model):
     price = models.DecimalField(max_digits=8, decimal_places=2, default=100)
     published_year = models.IntegerField(default=2026)
     stock = models.IntegerField(default=0)
+
+    class Meta:
+        verbose_name = 'Книга'
+        verbose_name_plural = 'Книги'
+        ordering = ['title']
 
     def __str__(self):
         return self.title

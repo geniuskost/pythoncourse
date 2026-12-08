@@ -13,3 +13,5 @@ python manage.py runserver
 **Практика 1.** Автори та книги додані командами Django shell ([add_data.py](adminka/add_data.py)), статистика «автор — середня вартість книжок»: [stats.txt](stats.txt).
 
 **Практика 2.** Суперкористувач і ще два користувачі: `cp .env.example .env`, потім `python manage.py create_users`. Скріншот списку: `users.png`.
+
+**Практика 3.** Моделі зареєстровані в стандартній адмінці ([admin.py](adminka/app/admin.py)), додані `Meta`-класи. Скріншоти: `admin_models.png`, `admin_delete.png`.
