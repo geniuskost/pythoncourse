@@ -126,6 +126,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Завантажені через адмінку файли
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 
 # CORS: дозволяємо запити з локального React-клієнта
 CORS_ALLOWED_ORIGINS = [

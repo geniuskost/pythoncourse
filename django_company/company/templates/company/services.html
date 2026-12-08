@@ -11,6 +11,7 @@
 <div class="cards">
     {% for service in services %}
     <article class="card">
+        {% if service.image %}<img src="{{ service.image.url }}" alt="">{% endif %}
         <div class="card-body">
             <h3>{{ service.title }}</h3>
             <p>{{ service.description }}</p>

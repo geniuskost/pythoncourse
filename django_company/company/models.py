@@ -22,6 +22,7 @@ class Employee(models.Model):
                                    related_name='employees')
     email = models.EmailField('Email')
     hired_at = models.DateField('Дата прийому')
+    photo = models.ImageField('Фото', upload_to='employees/', blank=True)
 
     class Meta:
         verbose_name = 'Співробітник'
@@ -37,6 +38,7 @@ class Service(models.Model):
     price = models.DecimalField('Ціна, грн', max_digits=10, decimal_places=2)
     duration_days = models.PositiveIntegerField('Термін, днів', default=1)
     is_active = models.BooleanField('Доступна', default=True)
+    image = models.ImageField('Зображення', upload_to='services/', blank=True)
 
     class Meta:
         verbose_name = 'Послуга'
@@ -66,6 +68,7 @@ class News(models.Model):
     text = models.TextField('Текст')
     published_at = models.DateField('Дата публікації')
     is_hot = models.BooleanField('Важлива', default=False)
+    image = models.ImageField('Зображення', upload_to='news/', blank=True)
 
     class Meta:
         verbose_name = 'Новина'

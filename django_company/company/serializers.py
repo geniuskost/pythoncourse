@@ -14,13 +14,13 @@ class EmployeeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Employee
-        fields = ['id', 'full_name', 'position', 'department', 'department_name', 'email', 'hired_at']
+        fields = ['id', 'full_name', 'position', 'department', 'department_name', 'email', 'hired_at', 'photo']
 
 
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
-        fields = ['id', 'title', 'description', 'price', 'duration_days', 'is_active']
+        fields = ['id', 'title', 'description', 'price', 'duration_days', 'is_active', 'image']
 
 
 class ClientSerializer(serializers.ModelSerializer):
@@ -32,4 +32,4 @@ class ClientSerializer(serializers.ModelSerializer):
 class NewsSerializer(serializers.ModelSerializer):
     class Meta:
         model = News
-        fields = ['id', 'title', 'text', 'published_at', 'is_hot']
+        fields = ['id', 'title', 'text', 'published_at', 'is_hot', 'image']
