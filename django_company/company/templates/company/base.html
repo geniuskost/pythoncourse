@@ -23,6 +23,18 @@
                 <a href="{% url 'data' %}" {% if current == 'data' %}class="active"{% endif %}>Дані</a>
                 <a href="{% url 'contacts' %}" {% if current == 'contacts' or current == 'office' %}class="active"{% endif %}>Контакти</a>
             </nav>
+            <div class="user-box">
+                {% if username %}
+                <span>Добрий день, {{ username }}!</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Вийти</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}">Увійти</a>
+                <a href="{% url 'register' %}">Реєстрація</a>
+                {% endif %}
+            </div>
         </div>
     </header>
     {% endwith %}

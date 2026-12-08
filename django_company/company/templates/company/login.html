@@ -1,0 +1,13 @@
+{% extends "company/base.html" %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block content %}
+<form class="form-box auth-box" method="post">
+    <h1>Вхід</h1>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Увійти</button>
+    <p class="hint">Немає акаунта? <a href="{% url 'register' %}">Зареєструватися</a></p>
+</form>
+{% endblock %}

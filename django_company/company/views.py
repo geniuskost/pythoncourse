@@ -2,10 +2,13 @@ from datetime import date
 
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 from django.views.generic import TemplateView
 
+from .auth import create_user, log_in, log_out
 from .entities import NewsItem, Person
-from .forms import ClientForm, DepartmentForm, EmployeeForm, NewsForm, ServiceForm
+from .forms import (ClientForm, DepartmentForm, EmployeeForm, LoginForm, NewsForm, RegisterForm,
+                    ServiceForm)
 from .models import Service
 
 DATA_FORMS = {
@@ -141,6 +144,30 @@ def data_page(request):
             'latest': model.objects.order_by('-id')[:3],
         })
     return render(request, 'company/data.html', {'tables': tables})
+
+
+def register_page(request):
+    form = RegisterForm(request.POST or None)
+    if form.is_valid():
+        data = form.cleaned_data
+        create_user(data['username'], data['email'], data['password'])
+        log_in(request, data['username'])
+        return redirect('home')
+    return render(request, 'company/register.html', {'form': form})
+
+
+def login_page(request):
+    form = LoginForm(request.POST or None)
+    if form.is_valid():
+        log_in(request, form.cleaned_data['username'])
+        return redirect('home')
+    return render(request, 'company/login.html', {'form': form})
+
+
+@require_POST
+def logout_page(request):
+    log_out(request)
+    return redirect('login')
 
 
 def section_redirect(request, section):
