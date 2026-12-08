@@ -1,0 +1,17 @@
+$ python manage.py makemigrations
+Migrations for 'catalog':
+  catalog/migrations/0002_manufacturer_manufacturer_country_idx_and_more.py
+    + Create index manufacturer_country_idx on field(s) country of model manufacturer
+    + Create index product_cat_status_idx on field(s) category, status of model product
+    + Create index product_published_idx on field(s) -published_at of model product
+    + Create constraint category_name_not_empty on model category
+    + Create constraint manufacturer_year_from_1800 on model manufacturer
+    + Create constraint product_price_not_negative on model product
+    + Create constraint product_discount_not_above_price on model product
+    + Create constraint product_weight_positive on model product
+
+$ python manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, catalog, contenttypes, sessions
+Running migrations:
+  Applying catalog.0002_manufacturer_manufacturer_country_idx_and_more... OK

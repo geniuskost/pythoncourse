@@ -14,6 +14,9 @@ class Category(models.Model):
         verbose_name = "Категорія"
         verbose_name_plural = "Категорії"
         ordering = ['name']
+        constraints = [
+            models.CheckConstraint(condition=~models.Q(name=''), name='category_name_not_empty'),
+        ]
 
     def __str__(self):
         return self.name
@@ -36,6 +39,15 @@ class Manufacturer(models.Model):
         verbose_name = "Виробник"
         verbose_name_plural = "Виробники"
         ordering = ['name']
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(established_year__isnull=True) | models.Q(established_year__gte=1800),
+                name='manufacturer_year_from_1800',
+            ),
+        ]
+        indexes = [
+            models.Index(fields=['country'], name='manufacturer_country_idx'),
+        ]
 
     def __str__(self):
         return self.name
@@ -120,6 +132,20 @@ class Product(models.Model):
         indexes = [
             models.Index(fields=['price']),
             models.Index(fields=['status']),
+            models.Index(fields=['category', 'status'], name='product_cat_status_idx'),
+            models.Index(fields=['-published_at'], name='product_published_idx'),
+        ]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price__gte=0), name='product_price_not_negative'),
+            models.CheckConstraint(
+                condition=models.Q(discount_price__isnull=True)
+                | models.Q(discount_price__gte=0, discount_price__lte=models.F('price')),
+                name='product_discount_not_above_price',
+            ),
+            models.CheckConstraint(
+                condition=models.Q(weight__isnull=True) | models.Q(weight__gt=0),
+                name='product_weight_positive',
+            ),
         ]
 
     def __str__(self):
