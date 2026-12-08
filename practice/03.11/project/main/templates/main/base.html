@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Про мене і моє місто{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <a class="logo" href="{% url 'home' %}">Мій сайт</a>
+        <nav>
+            <a href="{% url 'biography' %}" {% if section == 'me' %}class="active"{% endif %}>Про мене</a>
+            <a href="{% url 'city_info' %}" {% if section == 'city' %}class="active"{% endif %}>Про моє місто</a>
+        </nav>
+    </header>
+    {% if section == 'me' %}
+        <nav class="sub">
+            <a href="{% url 'biography' %}">Біографія</a>
+            <a href="{% url 'facts' %}">Цікаві факти</a>
+        </nav>
+    {% elif section == 'city' %}
+        <nav class="sub">
+            <a href="{% url 'city_info' %}">Основні дані</a>
+            <a href="{% url 'city_places' %}">Цікаві місця</a>
+        </nav>
+    {% endif %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
