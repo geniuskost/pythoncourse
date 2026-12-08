@@ -1,0 +1,20 @@
+{% extends "main/base.html" %}
+{% block title %}Поточний час{% endblock %}
+{% block nav %}
+    <a href="{% url 'today' %}">Дата</a>
+    <a href="{% url 'first' %}">Розділ 1</a>
+{% endblock %}
+{% block content %}
+    <h1>Поточний час</h1>
+    <p id="clock" class="clock"></p>
+    <script>
+        const output = document.getElementById('clock');
+        const pad = (value, length = 2) => String(value).padStart(length, '0');
+
+        // інтервал 1 мс: браузер оновлює значення так часто, як тільки може
+        setInterval(() => {
+            const now = new Date();
+            output.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}.${pad(now.getMilliseconds(), 3)}`;
+        }, 1);
+    </script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "main/base.html" %}
+{% block title %}Поточна дата{% endblock %}
+{% block nav %}
+    <a href="{% url 'clock' %}">Час</a>
+    <a href="{% url 'first' %}">Розділ 1</a>
+{% endblock %}
+{% block content %}
+    <h1>Поточна дата</h1>
+    <p class="clock">{{ today|date:"d.m.Y" }}</p>
+{% endblock %}
