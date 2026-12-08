@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vinyl — мій клієнт</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: #f4efe6; color: #231f20; font: 16px/1.5 -apple-system, "Segoe UI", sans-serif; }
+        header { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 26px 6vw; background: #231f20; color: #f4efe6; }
+        h1 { font: 800 30px Georgia, serif; }
+        h1 span { color: #ff5a36; }
+        input { width: min(320px, 100%); padding: 11px 18px; border: 0; border-radius: 999px; font: inherit; }
+        nav { display: flex; gap: 10px; padding: 20px 6vw 0; }
+        nav button { padding: 9px 22px; border: 2px solid #231f20; border-radius: 999px; background: none; font: 700 15px inherit; cursor: pointer; }
+        nav button[aria-pressed="true"] { background: #ff5a36; border-color: #ff5a36; color: #fff; }
+        #status { padding: 14px 6vw 0; color: #7a706b; }
+        #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 18px 6vw 40px; }
+        article { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background: #fff; box-shadow: 0 6px 0 rgba(35,31,32,.1); }
+        .disc { flex: none; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle, var(--c) 0 28%, #231f20 30% 46%, #3d3738 48% 52%, #231f20 54%); }
+        h2 { font-size: 16px; line-height: 1.3; }
+        p { color: #7a706b; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Vinyl<span>.</span></h1>
+        <input id="search" type="search" placeholder="Пошук…" aria-label="Пошук">
+    </header>
+    <nav>
+        <button data-tab="tracks" aria-pressed="true">Треки</button>
+        <button data-tab="albums" aria-pressed="false">Альбоми</button>
+        <button data-tab="artists" aria-pressed="false">Виконавці</button>
+    </nav>
+    <div id="status">Завантаження…</div>
+    <section id="list"></section>
+
+    <script>
+        const API = '/api/v1';
+        const COLORS = ['#ff5a36', '#2a9d8f', '#e9c46a', '#6d597a', '#457b9d'];
+        const list = document.getElementById('list');
+        const status = document.getElementById('status');
+        const search = document.getElementById('search');
+        let items = [];
+        let tab = 'tracks';
+
+        // як показати елемент кожної вкладки: заголовок і підпис
+        const views = {
+            tracks: (t) => [t.title, [t.artists.join(', '), t.duration].filter(Boolean).join(' · ')],
+            albums: (a) => [a.title, a.artist],
+            artists: (a) => [a.name, a.country || 'виконавець'],
+        };
+
+        function element(tag, text, className) {
+            const node = document.createElement(tag);
+            if (text) node.textContent = text;
+            if (className) node.className = className;
+            return node;
+        }
+
+        function render() {
+            const query = search.value.trim().toLowerCase();
+            const found = items.map(views[tab]).filter((row) => row.join(' ').toLowerCase().includes(query));
+            list.replaceChildren(...found.slice(0, 60).map(([title, subtitle], index) => {
+                const card = element('article');
+                const disc = element('div', '', 'disc');
+                disc.style.setProperty('--c', COLORS[index % COLORS.length]);
+                const text = element('div');
+                text.append(element('h2', title), element('p', subtitle));
+                card.append(disc, text);
+                return card;
+            }));
+            status.textContent = `Знайдено: ${found.length}` + (found.length > 60 ? ' (показано перші 60)' : '');
+        }
+
+        async function load(name) {
+            tab = name;
+            items = [];
+            list.replaceChildren();
+            status.textContent = 'Завантаження…';
+            try {
+                const response = await fetch(`${API}/${name}/`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                if (tab !== name) return;
+                items = data;
+                render();
+            } catch (error) {
+                status.textContent = `Помилка: ${error.message}. Чи запущений сервер Django?`;
+            }
+        }
+
+        document.querySelectorAll('nav button').forEach((button) => button.addEventListener('click', () => {
+            document.querySelectorAll('nav button').forEach((other) => other.setAttribute('aria-pressed', other === button));
+            load(button.dataset.tab);
+        }));
+        search.addEventListener('input', render);
+        load(tab);
+    </script>
+</body>
+</html>
