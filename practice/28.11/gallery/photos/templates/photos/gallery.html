@@ -16,6 +16,12 @@
         <button type="submit">Завантажити</button>
     </form>
 
+    <form method="get">
+        <input type="search" name="q" value="{{ query }}" placeholder="Частина назви файла">
+        <button type="submit">Знайти</button>
+        {% if query %}<a href="{% url 'gallery' %}">Показати всі</a>{% endif %}
+    </form>
+
     <div class="grid">
         {% for photo in photos %}
             <figure>
@@ -26,7 +32,7 @@
                 </figcaption>
             </figure>
         {% empty %}
-            <p>Поки що немає жодного фото.</p>
+            <p>{% if query %}Нічого не знайдено за запитом «{{ query }}».{% else %}Поки що немає жодного фото.{% endif %}</p>
         {% endfor %}
     </div>
 </body>
