@@ -1,0 +1,10 @@
+{% extends "main/base.html" %}
+{% block title %}Розділ 1{% endblock %}
+{% block nav %}
+    <a href="{% url 'second' %}">Розділ 2</a>
+    <a href="{% url 'third' %}">Розділ 3</a>
+{% endblock %}
+{% block content %}
+    <h1>Розділ 1</h1>
+    <p>Звідси можна перейти в розділи 2 та 3.</p>
+{% endblock %}
