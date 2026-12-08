@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог товарів</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Каталог товарів</h1>
+    {% if products %}
+        <p class="count">Знайдено товарів: {{ products|length }}</p>
+        <div class="grid">
+            {% for product in products %}
+                {% include "catalog/card.html" %}
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <p class="empty">Товарів поки немає</p>
+    {% endif %}
+</body>
+</html>
