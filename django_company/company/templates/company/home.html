@@ -1,0 +1,53 @@
+{% extends "company/base.html" %}
+{% load static company_extras %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Програмні рішення, які працюють на бізнес</h1>
+        <p>Ми створюємо надійні продукти для клієнтів у трьох країнах уже понад 16 років.</p>
+        <p>
+            <a class="btn" href="{% url 'about' %}">Про компанію</a>
+            <a class="btn btn-ghost" href="{% url 'contacts' %}">Зв’язатися</a>
+        </p>
+    </div>
+    <img class="hero-img" src="{% static 'company/img/hero.svg' %}" alt="Ілюстрація">
+</section>
+
+{% with news=page.news %}
+<section>
+    <h2>{{ news.title }} ({{ news.items|length }} з {{ news.total }})</h2>
+    <div class="cards">
+        {% for item in news.items %}
+        <article class="card">
+            <img src="{% static item.image %}" alt="">
+            <div class="card-body">
+                <time>{{ item.date|date:"d.m.Y" }}</time>
+                {% if item.is_hot %}<span class="badge">{{ "нове"|upper }}</span>{% endif %}
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text|truncatewords:10 }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <p><a href="{% url 'news' %}">Усі новини →</a></p>
+</section>
+{% endwith %}
+
+{% with team=page.team %}
+<section>
+    <h2>{{ team.title }}</h2>
+    <p>Керує компанією {{ team.leader.name }}, досвід {{ team.leader.experience|plural_uk:"рік,роки,років" }}.</p>
+    <p>У правлінні {{ team.people|length|plural_uk:"людина,людини,людей" }}:
+        {% for person in team.people %}{{ person.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.
+    </p>
+</section>
+{% endwith %}
+{% endblock %}
+
+{% block info %}
+{{ block.super }}
+<p>Свіжих новин на сайті: {{ page.news.total }}.</p>
+{% endblock %}

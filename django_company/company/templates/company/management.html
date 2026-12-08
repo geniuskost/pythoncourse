@@ -1,0 +1,34 @@
+{% extends "company/base.html" %}
+{% load company_extras %}
+
+{% block title %}Керівництво{% endblock %}
+
+{% block content %}
+<h1>{{ board.title }}</h1>
+<p class="lead">У команді керівників {{ board.people|length|plural_uk:"людина,людини,людей" }}.</p>
+<div class="cards">
+    {% for person in board.people %}
+    <article class="card person">
+        <div class="avatar">{{ person.initials }}</div>
+        <div class="card-body">
+            <h3>{{ forloop.counter }}. {{ person.name }}</h3>
+            <p class="role">{{ person.role }}</p>
+            <p>{{ person.bio }}</p>
+            <p>Досвід: {{ person.experience|plural_uk:"рік,роки,років" }}</p>
+            {% if person.email %}
+            <p><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
+            {% else %}
+            <p>{{ person.email|default:"Email не вказано" }}</p>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block info %}
+{{ block.super }}
+{% with email=board.contacts.email %}
+<p>Написати правлінню: <a href="mailto:{{ email }}">{{ email }}</a></p>
+{% endwith %}
+{% endblock %}

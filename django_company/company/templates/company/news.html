@@ -1,0 +1,33 @@
+{% extends "company/base.html" %}
+{% load static company_extras %}
+
+{% block title %}{{ page.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ page.title }}</h1>
+<p class="lead">Усього: {{ page.news|length|plural_uk:"новина,новини,новин" }}</p>
+<div class="cards">
+    {% for item in page.news %}
+    <article class="card">
+        <img src="{% static item.image %}" alt="">
+        <div class="card-body">
+            <time>{{ item.date|date:"d E Y" }}</time>
+            {% if item.is_hot %}<span class="badge">{{ "нове"|upper }}</span>{% endif %}
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+        </div>
+    </article>
+    {% empty %}
+    <p>Новин поки немає.</p>
+    {% endfor %}
+</div>
+
+<h2>Архів</h2>
+{% if page.archive %}
+<ul>
+    {% for item in page.archive %}<li>{{ item.title }}</li>{% endfor %}
+</ul>
+{% else %}
+<p>Архів поки порожній.</p>
+{% endif %}
+{% endblock %}
