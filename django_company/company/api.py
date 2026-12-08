@@ -1,36 +1,38 @@
-import json
+from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET, require_POST
-
-from .forms import ClientForm
-from .models import Department, Service
-
-
-@require_GET
-def departments(request):
-    data = list(Department.objects.order_by('id').values('id', 'name', 'description', 'floor', 'phone'))
-    return JsonResponse(data, safe=False)
+from .models import Client, Department, Employee, News, Service
+from .serializers import (ClientSerializer, DepartmentSerializer, EmployeeSerializer, NewsSerializer,
+                          ServiceSerializer)
 
 
-@require_GET
-def services(request):
-    data = list(Service.objects.filter(is_active=True).order_by('id')
-                .values('id', 'title', 'description', 'price', 'duration_days'))
-    return JsonResponse(data, safe=False)
+class DepartmentViewSet(viewsets.ModelViewSet):
+    queryset = Department.objects.order_by('id')
+    serializer_class = DepartmentSerializer
+
+    @action(detail=True)
+    def employees(self, request, pk=None):
+        """Співробітники одного відділу: /api/v1/departments/<id>/employees/"""
+        employees = self.get_object().employees.order_by('id')
+        return Response(EmployeeSerializer(employees, many=True).data)
 
 
-# React-клієнт працює на іншому порту і не має CSRF-токена
-@csrf_exempt
-@require_POST
-def create_client(request):
-    try:
-        payload = json.loads(request.body)
-    except json.JSONDecodeError:
-        return JsonResponse({'error': 'Некоректний JSON'}, status=400)
-    form = ClientForm(payload)
-    if not form.is_valid():
-        return JsonResponse({'errors': form.errors}, status=400)
-    client = form.save()
-    return JsonResponse({'id': client.id, 'name': client.name}, status=201)
+class EmployeeViewSet(viewsets.ModelViewSet):
+    queryset = Employee.objects.select_related('department').order_by('id')
+    serializer_class = EmployeeSerializer
+
+
+class ServiceViewSet(viewsets.ModelViewSet):
+    queryset = Service.objects.order_by('id')
+    serializer_class = ServiceSerializer
+
+
+class ClientViewSet(viewsets.ModelViewSet):
+    queryset = Client.objects.order_by('-created_at')
+    serializer_class = ClientSerializer
+
+
+class NewsViewSet(viewsets.ModelViewSet):
+    queryset = News.objects.order_by('-published_at')
+    serializer_class = NewsSerializer
