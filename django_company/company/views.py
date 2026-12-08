@@ -3,7 +3,7 @@ from datetime import date
 from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
-from django.views.generic import TemplateView
+from django.views.generic import ListView, TemplateView
 
 from .auth import create_user, log_in, log_out
 from .entities import NewsItem, Person
@@ -112,13 +112,11 @@ class HistoryView(TemplateView):
         return context
 
 
-class ServicesView(TemplateView):
+class ServicesView(ListView):
     template_name = 'company/services.html'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['services'] = Service.objects.order_by('id')
-        return context
+    queryset = Service.objects.order_by('id')
+    context_object_name = 'services'
+    paginate_by = 25
 
 
 def data_page(request):
