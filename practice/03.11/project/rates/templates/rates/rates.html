@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}
+{% block title %}Курси валют{% endblock %}
+{% block content %}
+    <h1>Курс гривні (НБУ)</h1>
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <table>
+            {% for item in rates %}
+                <tr>
+                    <th>{{ item.cc }}</th>
+                    <td>{{ item.txt }}</td>
+                    <td class="rate">{{ item.rate|floatformat:2 }} ₴</td>
+                </tr>
+            {% endfor %}
+        </table>
+        <p>Станом на {{ rates.0.exchangedate }}</p>
+    {% endif %}
+{% endblock %}

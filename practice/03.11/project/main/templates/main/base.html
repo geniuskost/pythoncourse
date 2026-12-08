@@ -13,6 +13,7 @@
         <nav>
             <a href="{% url 'biography' %}" {% if section == 'me' %}class="active"{% endif %}>Про мене</a>
             <a href="{% url 'city_info' %}" {% if section == 'city' %}class="active"{% endif %}>Про моє місто</a>
+            <a href="{% url 'rates' %}">Курси валют</a>
         </nav>
     </header>
     {% if section == 'me' %}
