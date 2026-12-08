@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог товарів</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Каталог товарів</h1>
+    <div class="grid">
+        {% for product in products %}
+            <article class="card">
+                <p class="label">{{ product.category }}</p>
+                <h2>{{ product.name }}</h2>
+                <p class="old">Ціна: {{ product.price }} грн</p>
+                <p>Знижка: {{ product.discount }}%</p>
+            </article>
+        {% endfor %}
+    </div>
+</body>
+</html>
